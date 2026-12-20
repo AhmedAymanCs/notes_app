@@ -20,8 +20,14 @@ class _WriteNoteState extends State<WriteNote> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(onPressed: () {}, icon: Icon(Icons.arrow_back_ios)),
+      ),
       body: SafeArea(
-        child: Column(children: [TextField(controller: titleController)]),
+        child: Padding(
+          padding: const EdgeInsets.all(10.0),
+          child: Column(children: [TextField(controller: titleController)]),
+        ),
       ),
     );
   }

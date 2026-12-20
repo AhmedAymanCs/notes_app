@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:notes/core/utils/color_manager.dart';
 import 'package:notes/features/notes/data/models/note_model.dart';
 
 class NoteCard extends StatelessWidget {
@@ -11,8 +12,8 @@ class NoteCard extends StatelessWidget {
       decoration: BoxDecoration(color: note.cardColor),
       child: Column(
         children: [
-          Text(note.title, style: TextStyle(color: Colors.white)),
-          Text(note.note, style: TextStyle(color: Colors.white)),
+          Text(note.title, style: TextStyle(color: ColorManager.white)),
+          Text(note.note, style: TextStyle(color: ColorManager.white)),
         ],
       ),
     );
