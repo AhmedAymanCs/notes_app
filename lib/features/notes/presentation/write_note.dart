@@ -12,12 +12,13 @@ class WriteNote extends StatefulWidget {
 class _WriteNoteState extends State<WriteNote> {
   late TextEditingController titleController;
   late TextEditingController noteController;
-
+  late Color noteColor;
   @override
   void initState() {
     super.initState();
     titleController = TextEditingController();
     noteController = TextEditingController();
+    noteColor = ColorManager.primaryColor;
   }
 
   @override
@@ -38,6 +39,14 @@ class _WriteNoteState extends State<WriteNote> {
           icon: const Icon(Icons.arrow_back_ios, color: ColorManager.white),
         ),
         actions: [
+          Container(
+            height: 20,
+            width: 20,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              color: noteColor,
+            ),
+          ),
           IconButton(
             onPressed: () {},
             icon: Icon(Icons.colorize, color: ColorManager.white),
