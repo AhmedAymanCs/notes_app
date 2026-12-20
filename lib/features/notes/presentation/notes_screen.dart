@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:notes/core/router/routes.dart';
+import 'package:notes/core/utils/color_manager.dart';
 import 'package:notes/features/notes/logic/notes_cubit.dart';
 import 'package:notes/features/notes/logic/notes_states.dart';
 import 'package:notes/features/notes/presentation/widgets/note_card.dart';
@@ -46,6 +47,8 @@ class NotesScreen extends StatelessWidget {
         ],
       ),
       floatingActionButton: FloatingActionButton(
+        backgroundColor: ColorManager.white,
+        foregroundColor: ColorManager.primaryColor,
         onPressed: cubit.createNewNote,
         child: Icon(Icons.add),
       ),
