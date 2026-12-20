@@ -10,7 +10,8 @@ class WriteNoteBlocProvider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(create: (context) => NotesCubit(), child: WriteNote());
+    final cubit = ModalRoute.of(context)!.settings.arguments as NotesCubit;
+    return BlocProvider.value(value: cubit, child: const WriteNote());
   }
 }
 

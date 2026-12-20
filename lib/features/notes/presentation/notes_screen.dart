@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:notes/core/router/routes.dart';
 import 'package:notes/core/utils/color_manager.dart';
+import 'package:notes/core/utils/styles_manager.dart';
 import 'package:notes/features/notes/logic/notes_cubit.dart';
 import 'package:notes/features/notes/logic/notes_states.dart';
 import 'package:notes/features/notes/presentation/widgets/note_card.dart';
@@ -25,6 +26,12 @@ class NotesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<NotesCubit>();
     return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          'Notes',
+          style: StyleManager.title.copyWith(fontWeight: FontWeight.w600),
+        ),
+      ),
       body: Column(
         children: [
           BlocConsumer<NotesCubit, NotesStates>(
@@ -35,6 +42,7 @@ class NotesScreen extends StatelessWidget {
                 Navigator.pushNamed(
                   context,
                   Routes.writeNote,
+                  arguments: cubit,
                 ).then((value) => cubit.resetStatus());
               }
             },

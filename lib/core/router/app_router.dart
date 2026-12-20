@@ -7,13 +7,20 @@ class AppRouter {
   static Route onGenerate(RouteSettings settings) {
     switch (settings.name) {
       case Routes.home:
-        return MaterialPageRoute(builder: (context) => NotesBlocProvider());
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (context) => const NotesBlocProvider(),
+        );
       case Routes.writeNote:
-        return MaterialPageRoute(builder: (context) => WriteNoteBlocProvider());
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (context) => const WriteNoteBlocProvider(),
+        );
       default:
         return MaterialPageRoute(
+          settings: settings,
           builder: (context) =>
-              Scaffold(body: Center(child: Text('Wrong Route'))),
+              const Scaffold(body: Center(child: Text('Wrong Route'))),
         );
     }
   }
