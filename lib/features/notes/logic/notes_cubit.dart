@@ -2,5 +2,5 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:notes/features/notes/logic/notes_states.dart';
 
 class NotesCubit extends Cubit<NotesStates> {
-  NotesCubit() : super(state);
+  NotesCubit() : super(NotesStates());
 }
