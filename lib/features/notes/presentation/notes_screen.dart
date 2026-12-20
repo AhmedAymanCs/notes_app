@@ -47,15 +47,25 @@ class NotesScreen extends StatelessWidget {
               }
             },
             buildWhen: (previous, current) => previous.notes != current.notes,
-            builder: (context, state) => Expanded(
-              child: ListView.builder(
-                itemCount: state.notes.length,
-                itemBuilder: (context, index) => NoteCard(
-                  note: state.notes[index],
-                  onDismissed: () => cubit.deleteNote(index),
-                ),
-              ),
-            ),
+            builder: (context, state) {
+              if (state.notes.isEmpty) {
+                return Expanded(
+                  child: Center(
+                    child: Text('No Notes yet.', style: StyleManager.bodyHint),
+                  ),
+                );
+              } else {
+                return Expanded(
+                  child: ListView.builder(
+                    itemCount: state.notes.length,
+                    itemBuilder: (context, index) => NoteCard(
+                      note: state.notes[index],
+                      onDismissed: () => cubit.deleteNote(index),
+                    ),
+                  ),
+                );
+              }
+            },
           ),
         ],
       ),
