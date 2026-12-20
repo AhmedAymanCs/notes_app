@@ -7,7 +7,7 @@ class AppRouter {
   static Route onGenerate(RouteSettings settings) {
     switch (settings.name) {
       case Routes.home:
-        return MaterialPageRoute(builder: (context) => NotesScreen());
+        return MaterialPageRoute(builder: (context) => NotesBlocProvider());
       default:
         return MaterialPageRoute(
           builder: (context) =>

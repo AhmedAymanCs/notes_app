@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:notes/features/notes/data/models/note_model.dart';
 
-enum NotesStatus { initail }
+enum NotesStatus { initail, createNewNote }
 
 class NotesStates extends Equatable {
   final List<NoteModel> notes;
