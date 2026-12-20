@@ -16,7 +16,6 @@ class NotesCubit extends Cubit<NotesStates> {
     required String note,
     required Color color,
   }) {
-    if (title.trim().isEmpty && note.trim().isEmpty) return;
     final newNote = NoteModel(title: title, note: note, cardColor: color);
     emit(state.copyWith(notes: [...state.notes, newNote]));
   }

@@ -44,7 +44,7 @@ class WriteNoteController {
   }
 
   void saveNote(BuildContext context) {
-    if (titleController.text.trim().isEmpty ||
+    if (titleController.text.trim().isEmpty &&
         noteController.text.trim().isEmpty) {
       return;
     }
