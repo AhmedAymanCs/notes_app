@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:notes/core/utils/color_manager.dart';
+import 'package:notes/core/utils/styles_manager.dart';
 
 class WriteNote extends StatefulWidget {
   const WriteNote({super.key});
@@ -11,6 +12,7 @@ class WriteNote extends StatefulWidget {
 class _WriteNoteState extends State<WriteNote> {
   late TextEditingController titleController;
   late TextEditingController noteController;
+
   @override
   void initState() {
     super.initState();
@@ -19,25 +21,54 @@ class _WriteNoteState extends State<WriteNote> {
   }
 
   @override
+  void dispose() {
+    titleController.dispose();
+    noteController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
         leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: Icon(Icons.arrow_back_ios),
+          onPressed: () => Navigator.pop(context),
+          icon: const Icon(Icons.arrow_back_ios, color: ColorManager.white),
         ),
       ),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(10.0),
+          padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(
             children: [
               TextField(
                 controller: titleController,
-                decoration: InputDecoration(
-                  focusColor: ColorManager.primaryColor,
+                textInputAction: TextInputAction.next,
+                cursorColor: ColorManager.white,
+                style: StyleManager.title,
+                decoration: const InputDecoration(
+                  hintText: 'Title',
+                  hintStyle: StyleManager.titleHint,
+                  border: InputBorder.none,
+                ),
+              ),
+              Expanded(
+                child: TextField(
+                  controller: noteController,
+                  maxLines: null,
+                  expands: true,
+                  textAlignVertical: TextAlignVertical.top,
+                  keyboardType: TextInputType.multiline,
+                  cursorColor: ColorManager.white,
+                  style: StyleManager.body,
+                  decoration: const InputDecoration(
+                    hintText: 'Type something...',
+                    hintStyle: StyleManager.bodyHint,
+                    border: InputBorder.none,
+                  ),
                 ),
               ),
             ],
