@@ -29,7 +29,10 @@ class NotesScreen extends StatelessWidget {
           BlocConsumer<NotesCubit, NotesStates>(
             listener: (context, state) {
               if (state.status == NotesStatus.createNewNote) {
-                Navigator.pushNamed(context, Routes.writeNote);
+                Navigator.pushNamed(
+                  context,
+                  Routes.writeNote,
+                ).then((value) => cubit.resetStatus());
               }
             },
             builder: (context, state) => Expanded(

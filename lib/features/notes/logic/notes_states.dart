@@ -1,13 +1,13 @@
 import 'package:equatable/equatable.dart';
 import 'package:notes/features/notes/data/models/note_model.dart';
 
-enum NotesStatus { initail, createNewNote }
+enum NotesStatus { initial, createNewNote }
 
 class NotesStates extends Equatable {
   final List<NoteModel> notes;
   final NotesStatus status;
 
-  const NotesStates({this.status = NotesStatus.initail, this.notes = const []});
+  const NotesStates({this.status = NotesStatus.initial, this.notes = const []});
 
   NotesStates copyWith({List<NoteModel>? notes, NotesStatus? status}) {
     return NotesStates(

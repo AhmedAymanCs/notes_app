@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:notes/core/utils/color_manager.dart';
 
 class WriteNote extends StatefulWidget {
   const WriteNote({super.key});
@@ -21,12 +22,26 @@ class _WriteNoteState extends State<WriteNote> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(onPressed: () {}, icon: Icon(Icons.arrow_back_ios)),
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: Icon(Icons.arrow_back_ios),
+        ),
       ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(10.0),
-          child: Column(children: [TextField(controller: titleController)]),
+          child: Column(
+            children: [
+              TextField(
+                controller: titleController,
+                decoration: InputDecoration(
+                  focusColor: ColorManager.primaryColor,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
