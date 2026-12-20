@@ -51,7 +51,7 @@ class NotesScreen extends StatelessWidget {
               child: ListView.builder(
                 itemCount: state.notes.length,
                 itemBuilder: (context, index) =>
-                    NoteCard(note: state.notes[index]),
+                    NoteCard(note: state.notes[index], onDismissed: () {}),
               ),
             ),
           ),
