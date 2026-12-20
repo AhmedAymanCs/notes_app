@@ -1,6 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:notes/core/utils/color_manager.dart';
 import 'package:notes/core/utils/styles_manager.dart';
+import 'package:notes/features/notes/logic/notes_cubit.dart';
+import 'package:notes/features/notes/presentation/write_note/controller.dart';
+
+class WriteNoteBlocProvider extends StatelessWidget {
+  const WriteNoteBlocProvider({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(create: (context) => NotesCubit(), child: WriteNote());
+  }
+}
 
 class WriteNote extends StatefulWidget {
   const WriteNote({super.key});
@@ -10,21 +22,17 @@ class WriteNote extends StatefulWidget {
 }
 
 class _WriteNoteState extends State<WriteNote> {
-  late TextEditingController titleController;
-  late TextEditingController noteController;
-  late Color noteColor;
+  late WriteNoteController controller;
+
   @override
   void initState() {
     super.initState();
-    titleController = TextEditingController();
-    noteController = TextEditingController();
-    noteColor = ColorManager.primaryColor;
+    controller = WriteNoteController();
   }
 
   @override
   void dispose() {
-    titleController.dispose();
-    noteController.dispose();
+    controller.dispose();
     super.dispose();
   }
 
@@ -39,17 +47,24 @@ class _WriteNoteState extends State<WriteNote> {
           icon: const Icon(Icons.arrow_back_ios, color: ColorManager.white),
         ),
         actions: [
-          Container(
-            height: 20,
-            width: 20,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              color: noteColor,
+          ValueListenableBuilder<Color>(
+            valueListenable: controller.noteColor,
+            builder: (context, color, child) => GestureDetector(
+              onTap: () => controller.pickColor(context),
+              child: Container(
+                height: 20,
+                width: 20,
+                decoration: BoxDecoration(shape: BoxShape.circle, color: color),
+              ),
             ),
           ),
           IconButton(
-            onPressed: () {},
-            icon: Icon(Icons.colorize, color: ColorManager.white),
+            onPressed: () => controller.pickColor(context),
+            icon: const Icon(Icons.colorize, color: ColorManager.white),
+          ),
+          IconButton(
+            onPressed: () => controller.saveNote(context),
+            icon: const Icon(Icons.check, color: ColorManager.white),
           ),
         ],
       ),
@@ -59,7 +74,7 @@ class _WriteNoteState extends State<WriteNote> {
           child: Column(
             children: [
               TextField(
-                controller: titleController,
+                controller: controller.titleController,
                 textInputAction: TextInputAction.next,
                 cursorColor: ColorManager.white,
                 style: StyleManager.title,
@@ -71,7 +86,7 @@ class _WriteNoteState extends State<WriteNote> {
               ),
               Expanded(
                 child: TextField(
-                  controller: noteController,
+                  controller: controller.noteController,
                   maxLines: null,
                   expands: true,
                   textAlignVertical: TextAlignVertical.top,

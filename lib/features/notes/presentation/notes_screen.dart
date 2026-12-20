@@ -28,6 +28,8 @@ class NotesScreen extends StatelessWidget {
       body: Column(
         children: [
           BlocConsumer<NotesCubit, NotesStates>(
+            listenWhen: (previous, current) =>
+                previous.status != current.status,
             listener: (context, state) {
               if (state.status == NotesStatus.createNewNote) {
                 Navigator.pushNamed(
@@ -36,6 +38,7 @@ class NotesScreen extends StatelessWidget {
                 ).then((value) => cubit.resetStatus());
               }
             },
+            buildWhen: (previous, current) => previous.notes != current.notes,
             builder: (context, state) => Expanded(
               child: ListView.builder(
                 itemCount: state.notes.length,
@@ -50,7 +53,7 @@ class NotesScreen extends StatelessWidget {
         backgroundColor: ColorManager.white,
         foregroundColor: ColorManager.primaryColor,
         onPressed: cubit.createNewNote,
-        child: Icon(Icons.add),
+        child: const Icon(Icons.add),
       ),
     );
   }
