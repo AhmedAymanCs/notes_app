@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:notes/core/router/routes.dart';
 import 'package:notes/features/notes/presentation/notes_screen.dart';
