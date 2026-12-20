@@ -10,11 +10,7 @@ class NotesStates extends Equatable {
 
   const NotesStates({this.status = NotesStatus.initial, this.notes = const []});
 
-  NotesStates copyWith({
-    List<NoteModel>? notes,
-    NotesStatus? status,
-    Color? noteColor,
-  }) {
+  NotesStates copyWith({List<NoteModel>? notes, NotesStatus? status}) {
     return NotesStates(
       notes: notes ?? this.notes,
       status: status ?? this.status,
