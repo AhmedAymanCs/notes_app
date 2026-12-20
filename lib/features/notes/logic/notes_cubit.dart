@@ -19,4 +19,10 @@ class NotesCubit extends Cubit<NotesStates> {
     final newNote = NoteModel(title: title, note: note, cardColor: color);
     emit(state.copyWith(notes: [...state.notes, newNote]));
   }
+
+  void deleteNote(int index) {
+    final List<NoteModel> updatedNotes = List.from(state.notes);
+    updatedNotes.removeAt(index);
+    emit(state.copyWith(notes: updatedNotes));
+  }
 }

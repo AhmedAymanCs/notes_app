@@ -50,8 +50,10 @@ class NotesScreen extends StatelessWidget {
             builder: (context, state) => Expanded(
               child: ListView.builder(
                 itemCount: state.notes.length,
-                itemBuilder: (context, index) =>
-                    NoteCard(note: state.notes[index], onDismissed: () {}),
+                itemBuilder: (context, index) => NoteCard(
+                  note: state.notes[index],
+                  onDismissed: () => cubit.deleteNote(index),
+                ),
               ),
             ),
           ),
