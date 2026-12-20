@@ -7,7 +7,7 @@ import 'package:notes/features/notes/logic/notes_cubit.dart';
 class WriteNoteController {
   final titleController = TextEditingController();
   final noteController = TextEditingController();
-  final noteColor = ValueNotifier<Color>(ColorManager.primaryColor);
+  final noteColor = ValueNotifier<Color>(ColorManager.primaryDarkColor);
 
   void pickColor(BuildContext context) {
     Color tempColor = noteColor.value;
@@ -44,6 +44,11 @@ class WriteNoteController {
   }
 
   void saveNote(BuildContext context) {
+    if (titleController.text.trim().isEmpty ||
+        noteController.text.trim().isEmpty) {
+      return;
+    }
+
     context.read<NotesCubit>().addNote(
       title: titleController.text,
       note: noteController.text,
