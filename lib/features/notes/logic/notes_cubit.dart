@@ -47,9 +47,9 @@ class NotesCubit extends Cubit<NotesStates> {
     }
   }
 
-  void deleteNote(int index) {
+  void deleteNote(int id) {
     final List<NoteModel> updatedNotes = List.from(state.notes);
-    updatedNotes.removeAt(index);
+    updatedNotes.removeWhere((item) => item.id == id);
     emit(state.copyWith(notes: updatedNotes));
   }
 }
