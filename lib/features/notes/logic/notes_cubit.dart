@@ -48,10 +48,6 @@ class NotesCubit extends Cubit<NotesStates> {
   }
 
   void deleteNote(String id) {
-    print(
-      'delete id=$id | notes=${state.notes.map((n) => n.id).toList()} '
-      '| search=${state.searchNotes.map((n) => n.id).toList()}',
-    );
     emit(
       state.copyWith(
         notes: _removeFromNoteListById(List.from(state.notes), id),
