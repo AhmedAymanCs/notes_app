@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 class NoteModel {
-  final int id;
+  final String id;
   final String title;
   final String note;
   final Color cardColor;

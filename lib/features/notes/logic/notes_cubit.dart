@@ -16,7 +16,7 @@ class NotesCubit extends Cubit<NotesStates> {
     required String note,
     required Color color,
   }) {
-    final int id = state.notes.length;
+    final String id = DateTime.now().microsecondsSinceEpoch.toString();
     final newNote = NoteModel(
       title: title,
       note: note,
@@ -47,9 +47,21 @@ class NotesCubit extends Cubit<NotesStates> {
     }
   }
 
-  void deleteNote(int id) {
-    final List<NoteModel> updatedNotes = List.from(state.notes);
-    updatedNotes.removeWhere((item) => item.id == id);
-    emit(state.copyWith(notes: updatedNotes));
+  void deleteNote(String id) {
+    print(
+      'delete id=$id | notes=${state.notes.map((n) => n.id).toList()} '
+      '| search=${state.searchNotes.map((n) => n.id).toList()}',
+    );
+    emit(
+      state.copyWith(
+        notes: _removeFromNoteListById(List.from(state.notes), id),
+        searchNotes: _removeFromNoteListById(List.from(state.searchNotes), id),
+      ),
+    );
+  }
+
+  List<NoteModel> _removeFromNoteListById(List<NoteModel> list, String id) {
+    list.removeWhere((item) => item.id == id);
+    return list;
   }
 }

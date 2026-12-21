@@ -11,7 +11,7 @@ class NoteCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dismissible(
-      key: ObjectKey(note),
+      key: ValueKey(note.id),
       direction: DismissDirection.endToStart,
       onDismissed: (direction) => onDismissed(),
       background: Container(

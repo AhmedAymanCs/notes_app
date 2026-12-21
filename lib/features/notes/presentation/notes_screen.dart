@@ -91,7 +91,8 @@ class NotesScreen extends StatelessWidget {
                     itemCount: state.notes.length,
                     itemBuilder: (context, index) => NoteCard(
                       note: state.notes[index],
-                      onDismissed: () => cubit.deleteNote(index),
+                      onDismissed: () =>
+                          cubit.deleteNote(state.notes[index].id),
                     ),
                   ),
                 );
@@ -101,7 +102,8 @@ class NotesScreen extends StatelessWidget {
                     itemCount: state.searchNotes.length,
                     itemBuilder: (context, index) => NoteCard(
                       note: state.searchNotes[index],
-                      onDismissed: () => cubit.deleteNote(index),
+                      onDismissed: () =>
+                          cubit.deleteNote(state.searchNotes[index].id),
                     ),
                   ),
                 );
