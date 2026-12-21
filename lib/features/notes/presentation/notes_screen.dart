@@ -69,9 +69,6 @@ class NotesScreen extends StatelessWidget {
       body: Column(
         children: [
           BlocConsumer<NotesCubit, NotesStates>(
-            // buildWhen: (previous, current) =>
-            //     previous.notes != current.notes ||
-            //     previous.searchNotes != current.searchNotes,
             listener: (context, state) {
               if (state.status == NotesStatus.createNewNote) {
                 Navigator.pushNamed(
