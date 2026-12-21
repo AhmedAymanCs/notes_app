@@ -16,7 +16,13 @@ class NotesCubit extends Cubit<NotesStates> {
     required String note,
     required Color color,
   }) {
-    final newNote = NoteModel(title: title, note: note, cardColor: color);
+    final int id = state.notes.length;
+    final newNote = NoteModel(
+      title: title,
+      note: note,
+      cardColor: color,
+      id: id,
+    );
     emit(
       state.copyWith(
         notes: [...state.notes, newNote],
