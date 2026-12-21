@@ -17,19 +17,28 @@ class NotesCubit extends Cubit<NotesStates> {
     required Color color,
   }) {
     final newNote = NoteModel(title: title, note: note, cardColor: color);
-    emit(state.copyWith(notes: [...state.notes, newNote]));
+    emit(
+      state.copyWith(
+        notes: [...state.notes, newNote],
+        status: NotesStatus.initial,
+      ),
+    );
   }
 
   void search(String query) {
     final text = query.trim().toLowerCase();
-    final result = state.notes
-        .where(
-          (n) =>
-              n.title.toLowerCase().contains(text) ||
-              n.note.toLowerCase().contains(text),
-        )
-        .toList();
-    emit(state.copyWith(searchNotes: result));
+    if (text.isEmpty) {
+      emit(state.copyWith(searchNotes: []));
+    } else {
+      final result = state.notes
+          .where(
+            (item) =>
+                item.title.toLowerCase().contains(text) ||
+                item.note.toLowerCase().contains(text),
+          )
+          .toList();
+      emit(state.copyWith(searchNotes: result));
+    }
   }
 
   void deleteNote(int index) {

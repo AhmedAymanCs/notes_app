@@ -27,35 +27,51 @@ class NotesScreen extends StatelessWidget {
     final cubit = context.read<NotesCubit>();
     return Scaffold(
       appBar: AppBar(
-        actions: [
-          TextField(
-            onChanged: cubit.search,
-            cursorColor: ColorManager.white,
-            style: StyleManager.body,
-            decoration: InputDecoration(
-              hintText: 'Search',
-              hintStyle: StyleManager.bodyHint,
-              prefixIcon: const Icon(
-                Icons.search,
-                color: ColorManager.hintColor,
-              ),
-              filled: true,
-              fillColor: Colors.white10,
-              contentPadding: EdgeInsets.zero,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16),
-                borderSide: BorderSide.none,
+        titleSpacing: 16,
+        title: Row(
+          children: [
+            Text(
+              'Notes',
+              style: StyleManager.title.copyWith(
+                fontWeight: FontWeight.w600,
+                fontSize: 28,
               ),
             ),
-          ),
-        ],
+            const SizedBox(width: 16),
+            Expanded(
+              child: SizedBox(
+                height: 40,
+                child: TextField(
+                  onChanged: cubit.search,
+                  cursorColor: ColorManager.white,
+                  style: StyleManager.body,
+                  decoration: InputDecoration(
+                    hintText: 'Search',
+                    hintStyle: StyleManager.bodyHint,
+                    suffixIcon: const Icon(
+                      Icons.search,
+                      color: ColorManager.hintColor,
+                    ),
+                    filled: true,
+                    fillColor: Colors.white10,
+                    contentPadding: EdgeInsets.zero,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
       body: Column(
         children: [
           BlocConsumer<NotesCubit, NotesStates>(
-            buildWhen: (previous, current) =>
-                previous.notes != current.notes ||
-                previous.searchNotes != current.searchNotes,
+            // buildWhen: (previous, current) =>
+            //     previous.notes != current.notes ||
+            //     previous.searchNotes != current.searchNotes,
             listener: (context, state) {
               if (state.status == NotesStatus.createNewNote) {
                 Navigator.pushNamed(
