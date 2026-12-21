@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:notes/core/utils/color_manager.dart';
+import 'package:notes/core/utils/styles_manager.dart';
 import 'package:notes/features/notes/logic/notes_cubit.dart';
 
 class WriteNoteController {
@@ -16,7 +17,7 @@ class WriteNoteController {
       context: context,
       builder: (dialogContext) => AlertDialog(
         backgroundColor: ColorManager.primaryColor,
-        title: const Text('Pick a color'),
+        title: Text('Pick a color', style: StyleManager.title),
         content: SingleChildScrollView(
           child: ColorPicker(
             pickerColor: noteColor.value,
@@ -29,14 +30,20 @@ class WriteNoteController {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
+            child: const Text(
+              'Cancel',
+              style: TextStyle(color: Colors.redAccent),
+            ),
           ),
           TextButton(
             onPressed: () {
               noteColor.value = tempColor;
               Navigator.pop(dialogContext);
             },
-            child: const Text('Done'),
+            child: const Text(
+              'Done',
+              style: TextStyle(color: Colors.lightGreen),
+            ),
           ),
         ],
       ),
