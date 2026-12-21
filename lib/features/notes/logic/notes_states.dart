@@ -1,5 +1,4 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/painting.dart';
 import 'package:notes/features/notes/data/models/note_model.dart';
 
 enum NotesStatus { initial, createNewNote }
