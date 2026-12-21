@@ -20,6 +20,18 @@ class NotesCubit extends Cubit<NotesStates> {
     emit(state.copyWith(notes: [...state.notes, newNote]));
   }
 
+  void search(String query) {
+    final text = query.trim().toLowerCase();
+    final result = state.notes
+        .where(
+          (n) =>
+              n.title.toLowerCase().contains(text) ||
+              n.note.toLowerCase().contains(text),
+        )
+        .toList();
+    emit(state.copyWith(searchNotes: result));
+  }
+
   void deleteNote(int index) {
     final List<NoteModel> updatedNotes = List.from(state.notes);
     updatedNotes.removeAt(index);

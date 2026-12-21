@@ -27,16 +27,35 @@ class NotesScreen extends StatelessWidget {
     final cubit = context.read<NotesCubit>();
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          'Notes',
-          style: StyleManager.title.copyWith(fontWeight: FontWeight.w600),
-        ),
+        actions: [
+          TextField(
+            onChanged: cubit.search,
+            cursorColor: ColorManager.white,
+            style: StyleManager.body,
+            decoration: InputDecoration(
+              hintText: 'Search',
+              hintStyle: StyleManager.bodyHint,
+              prefixIcon: const Icon(
+                Icons.search,
+                color: ColorManager.hintColor,
+              ),
+              filled: true,
+              fillColor: Colors.white10,
+              contentPadding: EdgeInsets.zero,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide.none,
+              ),
+            ),
+          ),
+        ],
       ),
       body: Column(
         children: [
           BlocConsumer<NotesCubit, NotesStates>(
-            listenWhen: (previous, current) =>
-                previous.status != current.status,
+            buildWhen: (previous, current) =>
+                previous.notes != current.notes ||
+                previous.searchNotes != current.searchNotes,
             listener: (context, state) {
               if (state.status == NotesStatus.createNewNote) {
                 Navigator.pushNamed(
@@ -46,7 +65,6 @@ class NotesScreen extends StatelessWidget {
                 ).then((value) => cubit.resetStatus());
               }
             },
-            buildWhen: (previous, current) => previous.notes != current.notes,
             builder: (context, state) {
               if (state.notes.isEmpty) {
                 return Expanded(
@@ -54,12 +72,22 @@ class NotesScreen extends StatelessWidget {
                     child: Text('No Notes yet.', style: StyleManager.bodyHint),
                   ),
                 );
-              } else {
+              } else if (state.searchNotes.isEmpty) {
                 return Expanded(
                   child: ListView.builder(
                     itemCount: state.notes.length,
                     itemBuilder: (context, index) => NoteCard(
                       note: state.notes[index],
+                      onDismissed: () => cubit.deleteNote(index),
+                    ),
+                  ),
+                );
+              } else {
+                return Expanded(
+                  child: ListView.builder(
+                    itemCount: state.searchNotes.length,
+                    itemBuilder: (context, index) => NoteCard(
+                      note: state.searchNotes[index],
                       onDismissed: () => cubit.deleteNote(index),
                     ),
                   ),
