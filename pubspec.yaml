@@ -39,6 +39,7 @@ dependencies:
   flutter_colorpicker: ^1.1.0
   hive_ce: ^2.26.3
   hive_ce_flutter: ^2.3.4
+  get_it: ^9.3.0
 
 dev_dependencies:
   flutter_test:

@@ -1,10 +1,12 @@
 import 'package:flutter/painting.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:notes/features/notes/data/models/note_model.dart';
+import 'package:notes/features/notes/data/repository/note_repository.dart';
 import 'package:notes/features/notes/logic/notes_states.dart';
 
 class NotesCubit extends Cubit<NotesStates> {
-  NotesCubit() : super(const NotesStates());
+  final NoteRepository noteDataRepo;
+  NotesCubit(this.noteDataRepo) : super(const NotesStates());
 
   void createNewNote() =>
       emit(state.copyWith(status: NotesStatus.createNewNote));

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:notes/core/di/get_it.dart';
 import 'package:notes/core/router/routes.dart';
 import 'package:notes/core/utils/color_manager.dart';
 import 'package:notes/core/utils/styles_manager.dart';
+import 'package:notes/features/notes/data/repository/note_repository.dart';
 import 'package:notes/features/notes/logic/notes_cubit.dart';
 import 'package:notes/features/notes/logic/notes_states.dart';
 import 'package:notes/features/notes/presentation/widgets/note_card.dart';
@@ -13,7 +15,7 @@ class NotesBlocProvider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => NotesCubit(),
+      create: (context) => NotesCubit(getIt<NoteRepository>()),
       child: NotesScreen(),
     );
   }
