@@ -1,6 +1,4 @@
 import 'package:hive_ce/hive.dart';
-import 'package:notes/core/constants/constants.dart';
-import 'package:notes/core/di/get_it.dart';
 import 'package:notes/features/notes/data/models/note_model.dart';
 
 abstract class NotesDataSource {
