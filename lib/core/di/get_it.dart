@@ -8,7 +8,9 @@ import 'package:notes/features/notes/data/repository/note_repository.dart';
 final getIt = GetIt.instance;
 
 void setupDependencies() {
-  getIt.registerLazySingleton<NotesDataSource>(() => NotesDataSourceImpl());
+  getIt.registerLazySingleton<NotesDataSource>(
+    () => NotesDataSourceImpl(getIt<Box<NoteModel>>()),
+  );
   getIt.registerLazySingleton<Box<NoteModel>>(
     () => Hive.box<NoteModel>(Constants.boxName),
   );

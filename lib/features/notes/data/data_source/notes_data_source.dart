@@ -10,7 +10,8 @@ abstract class NotesDataSource {
 }
 
 class NotesDataSourceImpl implements NotesDataSource {
-  final Box<NoteModel> _box = getIt<Box<NoteModel>>();
+  NotesDataSourceImpl(this._box);
+  final Box<NoteModel> _box;
 
   @override
   List<NoteModel> getNotes() => _box.values.toList();
