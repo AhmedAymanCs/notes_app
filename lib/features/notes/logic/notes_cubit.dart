@@ -46,7 +46,7 @@ class NotesCubit extends Cubit<NotesStates> {
                     n.note.toLowerCase().contains(text),
               )
               .toList();
-    emit(state.copyWith(searchNotes: result));
+    emit(state.copyWith(searchNotes: result, status: NotesStatus.search));
   }
 
   Future<void> deleteNote(String id) async {
