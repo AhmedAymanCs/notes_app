@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:notes/core/constants/constants.dart';
 import 'package:notes/core/router/app_router.dart';
 import 'package:notes/core/router/routes.dart';
 import 'package:notes/core/utils/theme_manager.dart';
 
-void main() {
+void main() async {
+  await Hive.initFlutter();
+  await Hive.openBox(Constants.boxName);
   runApp(const MyApp());
 }
 
