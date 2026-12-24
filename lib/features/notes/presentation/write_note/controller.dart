@@ -70,3 +70,5 @@ class WriteNoteController {
     noteColor.dispose();
   }
 }
+
+//bloc selector

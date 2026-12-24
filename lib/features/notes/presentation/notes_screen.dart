@@ -75,7 +75,7 @@ class NotesScreen extends StatelessWidget {
                   context,
                   Routes.writeNote,
                   arguments: cubit,
-                ).then((value) => cubit.resetStatus());
+                );
               }
             },
             builder: (context, state) {

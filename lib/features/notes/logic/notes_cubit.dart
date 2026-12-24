@@ -52,6 +52,7 @@ class NotesCubit extends Cubit<NotesStates> {
       state.copyWith(
         notes: _removeFromNoteListById(List.from(state.notes), id),
         searchNotes: _removeFromNoteListById(List.from(state.searchNotes), id),
+        status: NotesStatus.delete,
       ),
     );
   }
