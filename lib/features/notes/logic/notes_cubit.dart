@@ -6,7 +6,7 @@ import 'package:notes/features/notes/logic/notes_states.dart';
 
 class NotesCubit extends Cubit<NotesStates> {
   NotesCubit(this.noteDataRepo)
-    : super(NotesStates(notes: noteDataRepo.getNotes())); // تحميل
+    : super(NotesStates(notes: noteDataRepo.getNotes()));
 
   final NoteRepository noteDataRepo;
 
@@ -26,7 +26,7 @@ class NotesCubit extends Cubit<NotesStates> {
       note: note,
       cardColor: color,
     );
-    await noteDataRepo.saveNote(newNote); // حفظ
+    await noteDataRepo.saveNote(newNote);
     emit(
       state.copyWith(
         notes: noteDataRepo.getNotes(),
@@ -57,6 +57,6 @@ class NotesCubit extends Cubit<NotesStates> {
         status: NotesStatus.delete,
       ),
     );
-    await noteDataRepo.deleteNote(id); // مسح
+    await noteDataRepo.deleteNote(id);
   }
 }
