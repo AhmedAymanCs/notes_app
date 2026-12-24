@@ -1,5 +1,6 @@
 import 'package:hive_ce/hive.dart';
 import 'package:notes/core/constants/constants.dart';
+import 'package:notes/core/di/get_it.dart';
 import 'package:notes/features/notes/data/models/note_model.dart';
 
 abstract class NotesDataSource {
@@ -9,7 +10,7 @@ abstract class NotesDataSource {
 }
 
 class NotesDataSourceImpl implements NotesDataSource {
-  final Box<NoteModel> _box = Hive.box<NoteModel>(Constants.boxName);
+  final Box<NoteModel> _box = getIt<Box<NoteModel>>();
 
   @override
   List<NoteModel> getNotes() => _box.values.toList();
