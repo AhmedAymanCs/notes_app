@@ -5,8 +5,8 @@ import 'package:notes/features/notes/data/models/note_model.dart';
 /////////////////////////////////////////////////////////////
 class NoteModelAdapter extends TypeAdapter<NoteModel> {
   @override
-  final int typeId = 1;
-
+  final int typeId = 1; /////////////
+  ///////////////////////////BinaryReader/////////////////////////
   @override
   NoteModel read(BinaryReader reader) => NoteModel(
     id: reader.readString(),
@@ -14,7 +14,7 @@ class NoteModelAdapter extends TypeAdapter<NoteModel> {
     note: reader.readString(),
     cardColor: Color(reader.readInt()),
   );
-
+  /////////////////BinaryWriter///////////////////////
   @override
   void write(BinaryWriter writer, NoteModel obj) {
     writer.writeString(obj.id);
