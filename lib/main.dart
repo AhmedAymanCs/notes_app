@@ -5,11 +5,15 @@ import 'package:notes/core/di/get_it.dart';
 import 'package:notes/core/router/app_router.dart';
 import 'package:notes/core/router/routes.dart';
 import 'package:notes/core/utils/theme_manager.dart';
+import 'package:notes/features/notes/data/models/note_model.dart';
+import 'package:notes/features/notes/data/models/note_model_adapter.dart';
 
 void main() async {
   await Hive.initFlutter();
-  await Hive.openBox(Constants.boxName);
   setupDependencies();
+  Hive.registerAdapter(NoteModelAdapter());
+  await Hive.openBox<NoteModel>(Constants.boxName); ////////////
+
   runApp(const MyApp());
 }
 

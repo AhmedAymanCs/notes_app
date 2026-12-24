@@ -5,29 +5,31 @@ import 'package:notes/features/notes/data/repository/note_repository.dart';
 import 'package:notes/features/notes/logic/notes_states.dart';
 
 class NotesCubit extends Cubit<NotesStates> {
+  NotesCubit(this.noteDataRepo)
+    : super(NotesStates(notes: noteDataRepo.getNotes())); // تحميل
+
   final NoteRepository noteDataRepo;
-  NotesCubit(this.noteDataRepo) : super(const NotesStates());
 
   void createNewNote() =>
       emit(state.copyWith(status: NotesStatus.createNewNote));
 
   void resetStatus() => emit(state.copyWith(status: NotesStatus.initial));
 
-  void addNote({
+  Future<void> addNote({
     required String title,
     required String note,
     required Color color,
-  }) {
-    final String id = DateTime.now().microsecondsSinceEpoch.toString();
+  }) async {
     final newNote = NoteModel(
+      id: DateTime.now().microsecondsSinceEpoch.toString(),
       title: title,
       note: note,
       cardColor: color,
-      id: id,
     );
+    await noteDataRepo.saveNote(newNote); // حفظ
     emit(
       state.copyWith(
-        notes: [...state.notes, newNote],
+        notes: noteDataRepo.getNotes(),
         status: NotesStatus.initial,
       ),
     );
@@ -35,32 +37,26 @@ class NotesCubit extends Cubit<NotesStates> {
 
   void search(String query) {
     final text = query.trim().toLowerCase();
-    if (text.isEmpty) {
-      emit(state.copyWith(searchNotes: []));
-    } else {
-      final result = state.notes
-          .where(
-            (item) =>
-                item.title.toLowerCase().contains(text) ||
-                item.note.toLowerCase().contains(text),
-          )
-          .toList();
-      emit(state.copyWith(searchNotes: result));
-    }
+    final result = text.isEmpty
+        ? <NoteModel>[]
+        : state.notes
+              .where(
+                (n) =>
+                    n.title.toLowerCase().contains(text) ||
+                    n.note.toLowerCase().contains(text),
+              )
+              .toList();
+    emit(state.copyWith(searchNotes: result));
   }
 
-  void deleteNote(String id) {
+  Future<void> deleteNote(String id) async {
     emit(
       state.copyWith(
-        notes: _removeFromNoteListById(List.from(state.notes), id),
-        searchNotes: _removeFromNoteListById(List.from(state.searchNotes), id),
+        notes: state.notes.where((n) => n.id != id).toList(),
+        searchNotes: state.searchNotes.where((n) => n.id != id).toList(),
         status: NotesStatus.delete,
       ),
     );
-  }
-
-  List<NoteModel> _removeFromNoteListById(List<NoteModel> list, String id) {
-    list.removeWhere((item) => item.id == id);
-    return list;
+    await noteDataRepo.deleteNote(id); // مسح
   }
 }
