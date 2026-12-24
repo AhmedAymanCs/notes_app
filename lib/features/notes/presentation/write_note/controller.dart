@@ -50,6 +50,11 @@ class WriteNoteController {
     );
   }
 
+  void navPop(BuildContext context) {
+    context.read<NotesCubit>().resetStatus();
+    Navigator.pop(context);
+  }
+
   void saveNote(BuildContext context) {
     if (titleController.text.trim().isEmpty &&
         noteController.text.trim().isEmpty) {

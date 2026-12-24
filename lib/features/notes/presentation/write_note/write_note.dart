@@ -44,7 +44,7 @@ class _WriteNoteState extends State<WriteNote> {
         elevation: 0,
         scrolledUnderElevation: 0,
         leading: IconButton(
-          onPressed: () => Navigator.pop(context),
+          onPressed: () => controller.navPop(context),
           icon: const Icon(Icons.arrow_back_ios, color: ColorManager.white),
         ),
         actions: [
