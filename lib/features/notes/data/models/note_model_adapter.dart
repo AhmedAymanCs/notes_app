@@ -2,11 +2,10 @@ import 'dart:ui';
 import 'package:hive_ce/hive.dart';
 import 'package:notes/features/notes/data/models/note_model.dart';
 
-/////////////////////////////////////////////////////////////
 class NoteModelAdapter extends TypeAdapter<NoteModel> {
   @override
-  final int typeId = 1; /////////////
-  ///////////////////////////BinaryReader/////////////////////////
+  final int typeId = 1;
+
   @override
   NoteModel read(BinaryReader reader) => NoteModel(
     id: reader.readString(),
@@ -14,7 +13,6 @@ class NoteModelAdapter extends TypeAdapter<NoteModel> {
     note: reader.readString(),
     cardColor: Color(reader.readInt()),
   );
-  /////////////////BinaryWriter///////////////////////
   @override
   void write(BinaryWriter writer, NoteModel obj) {
     writer.writeString(obj.id);

@@ -12,7 +12,7 @@ void main() async {
   await Hive.initFlutter();
   setupDependencies();
   Hive.registerAdapter(NoteModelAdapter());
-  await Hive.openBox<NoteModel>(Constants.boxName); ////////////
+  await Hive.openBox<NoteModel>(Constants.boxName);
 
   runApp(const MyApp());
 }
